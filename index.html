@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>交換禮物任務查詢</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{--bg1:#f6fbf7;--bg2:#e3f1e8;--card:#fff;--ink:#12331f;--sub:#56705f;--line:#c4d8ca;--red:#c8202f;--gold:#e8b23a;--green:#1f6b3d;--snow:#9fc3ad;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d2418;--bg2:#08170f;--card:#12301f;--ink:#f4f1e6;--sub:#a9c2b0;--line:#2a5539;--snow:#ffffff;--err:#ff9a90}}
+:root[data-theme="dark"]{--bg1:#0d2418;--bg2:#08170f;--card:#12301f;--ink:#f4f1e6;--sub:#a9c2b0;--line:#2a5539;--snow:#ffffff;--err:#ff9a90}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at top,var(--bg1),var(--bg2));font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;overflow-x:hidden}
+.lights{height:26px;background:
+radial-gradient(circle at 12px 14px,var(--red) 5px,transparent 6px) 0 0/72px 26px,
+radial-gradient(circle at 36px 14px,var(--gold) 5px,transparent 6px) 0 0/72px 26px,
+radial-gradient(circle at 60px 14px,#3aa86a 5px,transparent 6px) 0 0/72px 26px;
+border-top:2px solid var(--line)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;background:var(--snow);border-radius:50%;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.lid,.box,#card{transition:none!important}}
+main{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:22px 16px 40px}
+header{text-align:center;margin-bottom:20px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;padding:1px 12px;border-radius:12px;margin-bottom:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:1.75rem;margin:0;letter-spacing:.06em}
+.lead{color:var(--sub);font-size:.95rem;margin:6px 0 0}
+form{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--red);border-radius:10px;padding:18px}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:4px}
+input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);margin-bottom:14px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{width:100%;font:inherit;font-weight:700;padding:12px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+#err{color:var(--err);margin:12px 0 0;min-height:1.4em;font-size:.92rem}
+#res{display:none;margin-top:26px;text-align:center}
+.gift{position:relative;display:block;width:150px;height:140px;margin:0 auto;border:0;background:none;padding:0;cursor:pointer}
+.box{position:absolute;left:10px;right:10px;bottom:0;height:90px;border-radius:4px;background:var(--red);transition:opacity .4s .25s,transform .4s .25s}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:var(--gold)}
+.lid{position:absolute;left:0;right:0;top:18px;height:36px;border-radius:4px;background:#a8182a;transition:transform .5s,opacity .5s;transform-origin:left bottom}
+.lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:var(--gold)}
+.lid::after{content:"🎀";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:2rem}
+.gift:hover .lid{transform:translateY(-5px)}
+.hint{color:var(--sub);font-size:.9rem;margin:10px 0 0}
+#card{display:none;text-align:left;background:var(--card);border:2px solid var(--gold);border-radius:10px;padding:14px 18px 6px;margin-top:6px}
+#card .ribbon{margin:-14px -18px 12px;padding:6px 18px;background:var(--green);color:#fff;font-weight:700;border-radius:8px 8px 0 0}
+dt{color:var(--sub);font-size:.85rem}
+dd{white-space:pre-line;margin:0 0 12px;font-family:"Noto Serif TC",serif;font-size:1.3rem;font-weight:700;word-break:break-word}
+#card small{display:block;color:var(--sub);margin-bottom:12px}
+#res.open .gift{pointer-events:none}
+#res.open .lid{transform:translateY(-50px) rotate(-18deg);opacity:0}
+#res.open .box{opacity:0;transform:scale(.8)}
+#res.open .gift,#res.open .hint{display:none}
+#res.open #card{display:block}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+<header>
+
+<h1>🎄 交換禮物任務查詢</h1>
+<p class="lead">輸入名字和密碼，領取你的神祕任務。</p>
+</header>
+<form id="f" autocomplete="off">
+<label for="n">名字</label><input id="n" required>
+<label for="p">密碼</label><input id="p" type="password" inputmode="numeric" required>
+<button class="go" id="b" type="submit">領取我的禮物任務</button>
+<p id="err" role="alert"></p>
+</form>
+<section id="res" aria-live="polite">
+<button class="gift" id="gift" type="button" aria-label="拆開禮物"><div class="box"></div><div class="lid"></div></button>
+<p class="hint">點一下禮物，拆開你的任務</p>
+<div id="card">
+<div class="ribbon">你的任務</div>
+<dl><dt>要寄給</dt><dd id="r1"></dd><dt>收件資訊</dt><dd id="r2"></dd><dt>對方出的成分</dt><dd id="r3"></dd></dl>
+<small>請依照題目的成分送出你認為符合的禮物給對方，12/22前需寄出禮物，12/25一起公布喔~</small>
+</div>
+</section>
+</main>
+<script>
+const DATA=[{"s":"xrgz7/NjbgLYtdxyvDk6kA==","i":"XqgkGei+sAkMp3IG","c":"YsJ8Msy0dXJ/gf1ln9om9+BSVHSdtetM1BeftVrDnvheKvthmu3G2SlKH1nDm6ZSgsOTADWq+ulgRkp7rHcPjdiniH8SRVJK3E5QwKG7Yiv3gwAGgpu7QtTKksOWnKBlo7DgIz3RMokeV/X28vQ="},{"s":"jf1bAfF1IZp9CP4ZjpH+Rw==","i":"/JXXJ2QhOsZvOt1p","c":"qDAHcp6s+/c2F4CmZ9/kNQ0ts+Eq169FQlzi051ptwy10zPcwMA4JedsrQ6qK6NKgLoW78TnB86O9Mi130CgAeJFItvm6YmfC3D5RcoxLFjnJK5njnWgIO8VZZF1NanAMuMi32RrTiBMJscJw/s="},{"s":"2/hP4Qs//8tGE0hXaL6rWg==","i":"Si5tIRx9rRxAUodf","c":"I9Zu3Q02QJJxaMxVgpG199yFJrjYCN7LtgWkKhSb7bvHBT/wwHJbXGCUCQpMplsayv1CPInThNM11z0y7RPTMqcYEiZfvbvc30dxHWipRtC1g88Y30z8Yw92q8cUR4wsuL3zGUxJToh1ykcjNbha1g=="},{"s":"/U8dmny86WNqRNQdjmb4EA==","i":"Lz/AcOvtj/M8VI8N","c":"FrHYoo3eg8iqGcL9aj6UhvcuqV64T3gHEUrr6W3kx3FiTb5lMm680IVwINCw6An8oNNUsXXD+isb3y4Z29DL7AubPyT2ptTgi8P20s++T66M7/tER+E+3pxgujpCB1V+vviLBV6WeY7d2Ia1LG8kz7M="},{"s":"ICbmy54Dv11YGzNAGZgsBQ==","i":"XgQEN1COJXhn0mU5","c":"Xb+rq30vw3DtJYoCZVY2ZOiwlxfVvrbBbJD5NhtA8hR52mDkGhWT+kjc4ytDoPJDnVQSpqf//fZnqQy6NMdmpWXiPdHdLSfbEFUmc3gO6qZ3kpLI165F8E5YXd7oUO84VyTx+RTbOVF+UvOKxg=="},{"s":"gV8PaSZIwNx/vdhS+9KT2Q==","i":"OqfkczG+fOh9ifHv","c":"C5QqRpWb7WaoBkQNwEtEOSXjlWCxTnGJSzpjYY1ELMUX23priIMht2MHNSvYihVJVV5TkjTm0X7DDNBhz+m0Pc41CsaDyXaJy3U+9YxXmF/BMUv28EYT8w0V6ZVqwr2sd/AYe0cox46zPkZCdSArvx7o0aHDkpjO8Q=="},{"s":"P0IYjF32d6Z/hGYw+LtbzQ==","i":"6s3UEm1uqXJAzr7p","c":"niodo5vJXqjU0GCOgi+v3TMmcY5zBrTkhA+zugT1UB89NntCwPlLjpyjNxsnB5is5+F96nraj6ICH/eg7N3QyHj1ycrtqtzgMYGGn/1s/9+wCAmIoTlgAhYnAohfABTpNk+PHUiRrCOyfPcGgWexjUyExgloZMDbHdQsM+FuDNEU"}];
+const sn=document.getElementById("snow");
+for(let k=0;k<28;k++){const d=document.createElement("i"),s=3+Math.random()*4;d.style.cssText="left:"+Math.random()*100+"%;width:"+s+"px;height:"+s+"px;animation-duration:"+(8+Math.random()*10)+"s;animation-delay:-"+Math.random()*14+"s";sn.appendChild(d)}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function tryOpen(name,pw,e){
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey("raw",enc.encode(name+"|"+pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.i)},key,b64(e.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const res=document.getElementById("res");
+document.getElementById("gift").addEventListener("click",()=>res.classList.add("open"));
+document.getElementById("f").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const err=document.getElementById("err"),btn=document.getElementById("b");
+  err.textContent="";res.style.display="none";res.classList.remove("open");btn.disabled=true;btn.textContent="查詢中…";
+  const name=document.getElementById("n").value.trim().normalize("NFKC").toLowerCase();
+  const pw=document.getElementById("p").value.trim();
+  let found=null;
+  for(const e of DATA){try{found=await tryOpen(name,pw,e);break}catch(x){}}
+  btn.disabled=false;btn.textContent="領取我的禮物任務";
+  if(!found){err.textContent="找不到符合的名字與密碼，請確認後再試一次。";return}
+  document.getElementById("r1").textContent=found.to;
+  document.getElementById("r2").textContent=found.addr;
+  document.getElementById("r3").textContent=found.ing;
+  res.style.display="block";
+});
+</script>
+</body>
+</html>
